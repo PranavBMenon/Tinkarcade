@@ -4,10 +4,10 @@ const WARES = { bakery: ['#e8a04c', '#c87830'], library: ['#c04050', '#3f6ab0', 
   smith: ['#4a4a68', '#ff7a30'], shop: ['#d0334f', '#2f9e54'], post: ['#b07a44', '#c89a60'], general: ['#c04050', '#e0a030', '#3f8a8a'], cafe: ['#f4f8ff', '#8a5236'] };
 
 // sprites from public/assets/environment/buildings.png, doubled so doors match the characters
-function fromSheet(scene, key, { art: [x, y, w, h], sign }) {
+function fromSheet(scene, key, { art: [x, y, w, h], sign, src }) {
   const t = scene.textures.createCanvas(key, w * 2, h * 2), c = t.getContext();
   c.imageSmoothingEnabled = false;
-  c.drawImage(scene.textures.get('buildings').getSourceImage(), x, y, w, h, 0, 0, w * 2, h * 2);
+  c.drawImage(scene.textures.get(src || 'buildings').getSourceImage(), x, y, w, h, 0, 0, w * 2, h * 2);
   if (sign && !['shop', 'arcade', 'library'].includes(key)) { // these three have painted signs
     c.font = 'bold 9px monospace'; c.textAlign = 'center';
     const sw = Math.ceil(c.measureText(sign).width) + 8, sy = h * 2 - 46;

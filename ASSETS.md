@@ -4,3 +4,4 @@ The map (public/assets/tilesets/town.json) is Tiled JSON; regenerate with `npm r
 Ground, trees, props and most buildings: public/assets/environment/winter.png, generated with PixelLab and supplied by the project owner (check PixelLab's terms for reuse). It is not covered by the CC0 statement above.
 Buildings (except the greenhouse): public/assets/environment/buildings.png, also generated with PixelLab and supplied by the project owner.
 Characters: public/assets/characters/people.png, also generated with PixelLab and supplied by the project owner.
+Extra houses and props: environment/houses.png and props.png, PixelLab, supplied by the owner.

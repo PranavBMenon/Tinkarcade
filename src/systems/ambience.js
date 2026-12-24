@@ -32,8 +32,8 @@ export function townsfolk(scene) {
     const skate = i < 2, p = { t: i * 3 }, s = scene.add.sprite(0, 0, key).setOrigin(0.5, 1).setScale(SCALE).setTint(tint);
     scene.tweens.add({ targets: p, t: p.t + Math.PI * 2, duration: skate ? 7000 + i * 1500 : 16000, repeat: -1,
       onUpdate: () => {
-        const x = skate ? 480 + Math.cos(p.t) * (66 - i * 22) : 512 + Math.sin(p.t) * 90;
-        const y = skate ? 638 + Math.sin(p.t) * (28 - i * 9) : i === 2 ? 552 : 368;
+        const x = skate ? 336 + Math.cos(p.t) * (66 - i * 22) : 496 + Math.sin(p.t) * 90;
+        const y = skate ? 654 + Math.sin(p.t) * (28 - i * 9) : i === 2 ? 400 : 216;
         const left = x < s.x, moving = Math.abs(x - s.x) > 0.05;
         s.setFrame((left ? 4 : 8) + (moving && !skate ? 2 + (Math.floor(x / 6) & 1) : 0)).setPosition(x, y).setDepth(y);
       } });

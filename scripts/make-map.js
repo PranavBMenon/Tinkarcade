@@ -11,11 +11,13 @@ const add = (type, x, y, name = type) => objects.push({ id: objects.length + 1, 
 const solid = (x, y, w = 1, h = 1) => { rect(walls, x, y, w, h, 4); rect(used, x - 1, y - 1, w + 2, h + 2, true); };
 const prop = (t, x, y, w = 1) => { if (walls[y * W + x] || (ground[y * W + x] !== 1 && ground[y * W + x] !== 2 && t !== 'lamp')) return; add(t, x + .5, y + 1); solid(x - (w >> 1), y, w, 1); };
 
-disc(32, 23.5, 6.5);
-for (const y of [12, 23, 34, 45]) wind([3, y], [16, y - .5], [29, y + .5], [42, y - .5], [56, y]);
-for (const x of [11, 26.5, 39.5, 46.5]) wind([x, 12], [x + .5, 23], [x - .5, 34], [x, 45]);
-wind([32, 12], [32, 19]); wind([32, 29], [32, 34]);
-rect(ground, 38, 46, 22, 2, 7);
+disc(31, 23, 6.5); disc(28, 25, 4); disc(34, 21, 4);
+wind([5, 13], [14, 12], [25, 16], [35, 13], [47, 14], [56, 13]); // community lane
+wind([31, 11], [30, 18]); wind([4, 24], [13, 26], [25, 23]); wind([37, 23], [47, 25], [56, 23]); // market and toy street
+wind([13, 26], [15, 37], [10, 38]); wind([4, 35], [15, 37], [23, 36]); // shop alleys
+wind([31, 29], [30, 36], [25, 44], [17, 49], [10, 48]); // forest road to station
+wind([37, 25], [39, 34], [46, 34], [56, 39]); wind([39, 34], [40, 42], [50, 42], [55, 47]); wind([30, 40], [37, 41], [34, 48]); // homes
+rect(ground, 2, 47, 18, 2, 7);
 for (let i = 0; i < W * H; i++) if (ground[i] > 2) used[i] = true;
 
 for (const [name, b] of Object.entries(BUILDINGS)) {
@@ -23,9 +25,9 @@ for (const [name, b] of Object.entries(BUILDINGS)) {
   rect(ground, b.cx - 1, b.by, 2, 2, 3); rect(used, x, b.by - rows - 1, b.w, rows + 3, true);
   add('building', b.cx, b.by, name); rect(walls, x, b.by - rows + 2, b.w, rows - 2, 4);
 }
-add('tree', 32, 24); solid(30, 22, 4, 2);
-add('pond', 30, 43); solid(24, 38, 12, 5);
-add('spawn', 32, 27);
+add('tree', 31, 23); solid(29, 21, 4, 2);
+add('pond', 21, 44); solid(15, 39, 12, 5);
+add('spawn', 31, 27);
 // street furniture and each shop's own clutter, beside the doors
 const themed = { workshop: ['crate', 'barrel'], smith: ['barrel', 'crate'], bakery: ['table', 'barrel'], cafe: ['table', 'table'], post: ['mailbox', 'crate'],
   general: ['barrel', 'crate'], toy: ['gift', 'snowman'], shop: ['gift', 'gift'], station: ['bench', 'crate'], library: ['bench', 'bush'], townhall: ['lamp', 'lamp'], flower: ['bush', 'bush'] };
@@ -33,15 +35,17 @@ for (const [name, b] of Object.entries(BUILDINGS)) (themed[name] || ['bush', 'sa
   const x = i ? Math.round(b.cx + b.w / 2) - 1 : Math.round(b.cx - b.w / 2), y = b.by;
   if (!walls[y * W + x]) { add(t, x + .5, y + 1); solid(x, y); }
 });
-[[26,19],[38,19],[26,28],[38,28],[9,13],[19,11],[50,13],[19,24],[54,24],[10,35],[30,35],[48,35],[20,46],[36,46]].forEach(p => prop('lamp', ...p));
-[[27,29],[37,29],[29,31],[35,31]].forEach(p => prop('stall', ...p, 3));
-[[28,19],[36,19],[22,44],[37,42]].forEach(p => prop('bench', ...p));
-[[34,27],[30,19],[23,42]].forEach(p => prop('snowman', ...p));
-[[29,13],[35,13],[13,45]].forEach(p => prop('sign', ...p));
-for (let x = 13; x < 22; x++) prop('fence', x, 38);
-for (let x = 40; x < 55; x++) if (x !== 46 && x !== 47) prop('fence', x, 25);
-add('arch', 5, 46); solid(3, 45); solid(6, 45);
-[[2,2],[57,2],[2,47],[57,24],[37,37]].forEach(([x, y]) => { add('star', x + .5, y + 1); rect(used, x - 1, y - 1, 3, 3, true); });
+const put = (t, list, w = 1) => list.forEach(([x, y]) => { if (!walls[y * W + x]) { add(t, x + .5, y + 1); solid(x - (w >> 1), y, w, 1); } });
+put('lamp', [[25,19],[37,19],[25,28],[36,29],[12,15],[46,16],[9,27],[52,26],[28,38],[43,36],[14,46]]);
+put('stall', [[26,29],[36,27]], 3); put('bench', [[27,18],[35,18],[28,43],[17,45]], 3);
+put('clock', [[34,28]]); put('board', [[46,13],[27,27]], 2); put('yardtable', [[14,24],[20,25]], 3);
+put('parcels', [[52,23],[13,34],[21,22]], 2); put('sacks', [[22,35],[5,22]]); put('cart', [[24,35],[14,19]], 2);
+put('woodpile', [[46,32],[39,40],[52,40]], 3); put('clothes', [[52,35],[48,45]], 3); put('pump', [[44,44]]);
+put('haybale', [[51,46]], 2); put('logs', [[30,45],[58,9]], 2); put('flowerpot', [[28,13],[34,13],[52,21]]);
+put('sled', [[25,41]], 2); put('skates', [[16,44]]); put('snowman', [[35,26],[14,39],[47,35]]);
+put('rabbit', [[3,30],[57,30]]); put('fox', [[4,41]], 2); put('squirrel', [[26,7]]);
+add('arch2', 24, 45);
+[[2,2],[57,2],[3,44],[57,28],[29,40]].forEach(([x, y]) => { add('star', x + .5, y + 1); rect(used, x - 1, y - 1, 3, 3, true); });
 // fill every remaining gap: tall trees behind and between buildings, low plants beside streets
 for (let y = 2; y < H - 1; y++) for (let x = 1 + (y % 2); x < W - 1; x += 2) {
   if (used[y * W + x] || walls[y * W + x] || walls[(y - 1) * W + x] || rnd() > .8) continue;
@@ -51,7 +55,7 @@ for (let y = 2; y < H - 1; y++) for (let x = 1 + (y % 2); x < W - 1; x += 2) {
 rect(walls, 0, 0, W, 1, 4); rect(walls, 0, H - 1, W, 1, 4); rect(walls, 0, 0, 1, H, 4); rect(walls, W - 1, 0, 1, H, 4);
 
 // every door and star must be reachable from spawn
-const seen = new Set([27 * W + 32]), q = [...seen];
+const seen = new Set([27 * W + 31]), q = [...seen];
 for (const i of q) for (const n of [i + 1, i - 1, i + W, i - W]) if (n >= 0 && n < W * H && !walls[n] && !seen.has(n)) { seen.add(n); q.push(n); }
 const lost = objects.filter(o => ['building', 'star'].includes(o.type) && !seen.has(Math.floor((o.y - (o.type === 'star' ? 1 : 0)) / 16) * W + Math.floor(o.x / 16)));
 console.log('unreachable:', lost.map(o => o.name + ' ' + o.x / 16 + ',' + o.y / 16));
