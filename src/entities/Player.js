@@ -1,10 +1,11 @@
 import Phaser from 'phaser';
+import { SCALE, CH } from '../art/people.js';
 const DIRS = ['down', 'left', 'right', 'up'];
 export default class Player extends Phaser.Physics.Arcade.Sprite {
   constructor(scene, x, y) {
     super(scene, x, y, 'player', 0);
     scene.add.existing(this); scene.physics.add.existing(this);
-    this.setOrigin(0.5, 1); this.body.setSize(10, 7).setOffset(3, 13);
+    this.setOrigin(0.5, 1).setScale(SCALE); this.body.setSize(15, 10.5).setOffset(6.5, CH - 10.5);
     this.facing = 'down';
     DIRS.forEach((d, i) => {
       const f = n => ({ key: 'player', frame: i * 4 + n });

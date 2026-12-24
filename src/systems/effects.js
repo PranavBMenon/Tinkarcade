@@ -13,4 +13,6 @@ export function snow(scene, width, height) {
     lifespan: 5000, speedY: { min: 12, max: 30 }, speedX: { min: -10, max: 6 },
     alpha: { start: 0.95, end: 0 }, scale: { min: 0.5, max: 1 }, frequency: 25, quantity: 1, advance: 5000
   }).setDepth(10000);
+  scene.add.particles(0, 0, 'flake', { x: { min: 0, max: width }, y: { min: -20, max: height }, lifespan: 4000, speedY: { min: 35, max: 55 }, speedX: { min: -18, max: 4 },
+    scale: { min: 1.2, max: 2 }, alpha: { start: 0.8, end: 0 }, frequency: 110, advance: 4000 }).setDepth(10001);
 }

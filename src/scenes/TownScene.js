@@ -4,32 +4,52 @@ import Npc from '../entities/Npc.js';
 import { BUILDINGS, NPCS } from '../config/town.js';
 import { makeTextures } from '../art/textures.js';
 import { twinkle, glow, snow } from '../systems/effects.js';
+import { makePeople } from '../art/people.js';
+import { applySheet } from '../art/sheet.js';
+import { makeScenery } from '../art/scenery.js';
+import { liven, lookAround, collectStar, townsfolk } from '../systems/ambience.js';
+import { audio } from '../systems/audio.js';
 import { hud } from '../ui/hud.js';
 
 export default class TownScene extends Phaser.Scene {
   constructor() { super('town'); }
-  preload() { this.load.tilemapTiledJSON('town', 'assets/tilesets/town.json'); }
+  preload() {
+    this.load.image('people', 'assets/characters/people.png');
+    this.load.image('buildings', 'assets/environment/buildings.png');
+    this.load.image('sheet', 'assets/environment/winter.png'); this.load.tilemapTiledJSON('town', 'assets/tilesets/town.json'); }
   create() {
-    makeTextures(this);
+    makeTextures(this); makeScenery(this); applySheet(this); makePeople(this);
+    this.stars = [];
     const map = this.make.tilemap({ key: 'town' }), tiles = map.addTilesetImage('town', 'tiles');
     map.createLayer('ground', tiles).setDepth(-1);
     const walls = map.createLayer('collision', tiles).setVisible(false);
     walls.setCollisionByExclusion([-1]);
+    const edge = this.add.graphics().setDepth(-0.5).fillStyle(0xe8f6fc);
+    map.getLayer('ground').data.forEach((row, y) => row.forEach((t, x) => {
+      if (t.index !== 3) return;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        if (map.getLayer('ground').data[y + dy]?.[x + dx]?.index === 3) continue;
+        for (let i = 1; i < 16; i += 4) { // ragged snow along each path edge
+          const s = 2 + (x * 7 + y * 5 + i) % 3;
+          edge.fillRect(x * 16 + (dx ? (dx > 0 ? 16 - s : 0) : i - 1), y * 16 + (dy ? (dy > 0 ? 16 - s : 0) : i - 1), dx ? s : 4, dy ? s : 4);
+        }
+      }
+    }));
 
     this.npcs = []; let spawn, n = 0;
     for (const o of map.getObjectLayer('objects').objects) {
       const { x, y, type, name } = o;
       if (type === 'spawn') { spawn = o; continue; }
-      const key = type === 'building' ? name : type;
-      this.add.image(x, y, key).setOrigin(0.5, 1).setDepth(y);
+      const key = type === 'building' ? name : type === 'pine' ? ['pine', 'pine2', 'pine3'][(x + y) % 3] : type;
+      const img = this.add.image(x, y, key).setOrigin(0.5, 1).setDepth(key === 'pond' ? 0 : y).setScale(key === 'tree' ? 2 : 1);
+      liven(this, img, key);
       if (type === 'building') {
-        for (let i = -42; i <= 42; i += 8) twinkle(this, x + i, y - 43 + (n % 2), n++, y + 1);
-        const id = BUILDINGS[name].npc;
-        this.npcs.push(new Npc(this, x + 20, y + 6, id, NPCS[id]));
+        const b = BUILDINGS[name];
+        if (b.npc) this.npcs.push(new Npc(this, x + 20, y + 6, b.npc, NPCS[b.npc]));
       }
       if (type === 'tree') {
-        for (let i = 0; i < 26; i++) { const s = 6 + i; twinkle(this, x + Math.round(Math.cos(i * 2.1) * s), y - 86 + i * 2.8, i, y + 1); }
-        glow(this, x, y - 101);
+        for (let i = 0; i < 26; i++) { const s = 3 + i * 0.7; twinkle(this, x + Math.round(Math.cos(i * 2.1) * s), y - 62 + i * 1.8, i, y + 1); }
+        glow(this, x, y - 74);
       }
       if (type === 'lamp') glow(this, x, y - 32);
     }
@@ -41,21 +61,25 @@ export default class TownScene extends Phaser.Scene {
     this.physics.add.collider(this.player, this.npcs);
 
     const cam = this.cameras.main.setBounds(0, 0, w, h).startFollow(this.player, true, 0.12, 0.12);
-    const zoom = () => cam.setZoom(Math.max(Math.round(Math.min(this.scale.width / 420, this.scale.height / 320)), this.scale.width / w, this.scale.height / h, 2));
+    const zoom = () => cam.setZoom(Math.max(Math.round(Math.min(this.scale.width / 360, this.scale.height / 250)), this.scale.width / w, this.scale.height / h, 2));
     zoom(); this.scale.on('resize', zoom);
-    snow(this, w, h);
+    snow(this, w, h); lookAround(this, this.npcs); townsfolk(this);
 
     this.talking = false; this.near = null;
+    const p0 = () => this.player;
     this.input.keyboard.on('keydown-E', e => {
       if (e.repeat) return;
       if (this.talking) this.closeDialogue();
-      else if (this.near) { this.talking = true; hud.open(this.near.info); hud.prompt(false); }
+      else if (this.near) { this.talking = true; const dx = p0().x - this.near.x; this.near.anims.stop(); this.near.setFrame(Math.abs(dx) > 12 ? (dx < 0 ? 4 : 8) : 0);
+        hud.open(this.near.info, this.textures.get(this.near.texture.key)); hud.prompt(false); audio.talk(); }
     });
     this.input.keyboard.on('keydown-ESC', () => this.closeDialogue());
   }
-  closeDialogue() { this.talking = false; hud.close(); }
+  closeDialogue() { if (this.talking) this.near?.play(this.near.texture.key); this.talking = false; hud.close(); }
   update() {
     this.player.update(this.talking);
+    if (this.player.body.speed > 1) audio.step(this.time.now);
+    collectStar(this);
     const p = this.player;
     this.near = this.npcs.find(n => Phaser.Math.Distance.Between(p.x, p.y, n.x, n.y) < 30) || null;
     hud.prompt(!!this.near && !this.talking);

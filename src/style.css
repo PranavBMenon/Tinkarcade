@@ -14,3 +14,11 @@ h1 { margin: 0; font-size: 24px; color: var(--berry); text-shadow: 2px 2px 0 #e8
 #line { margin: 6px 0; }
 small { display: block; text-align: right; }
 @media (max-width: 560px) { #stats { top: 76px; right: auto; left: 12px; } }
+#face { float: left; width: 72px; height: 72px; margin-right: 14px; background: #c4d4ee; border: 3px solid var(--ink); }
+#dialogue { animation: rise .18s ease-out; }
+@keyframes rise { from { opacity: 0; margin-bottom: -12px; } }
+#sky { position: fixed; inset: 0; pointer-events: none; background: #6a5acd; mix-blend-mode: multiply; opacity: 0; animation: dusk 90s ease-in-out infinite alternate; }
+@keyframes dusk { 0%, 30% { opacity: 0; } 100% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { #dialogue, #sky { animation: none; } }
+#sky { background: #6f66c8; opacity: .14; }
+@keyframes dusk { 0%, 30% { opacity: .14; } 100% { opacity: .4; } }

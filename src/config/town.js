@@ -1,10 +1,25 @@
-// offset: NPC position relative to the building's door
 export const BUILDINGS = {
-  workshop: { sign: 'WORKSHOP', wall: '#9c5b34', roof: '#b8323c', npc: 'elf' },
-  hall:     { sign: 'EXHIBITION', wall: '#8892b8', roof: '#35507a', npc: 'curator' },
-  shop:     { sign: 'GIFT SHOP', wall: '#d9a066', roof: '#2f7d55', npc: 'keeper' },
-  arcade:   { sign: 'ARCADE', wall: '#5b4a8a', roof: '#c2477f', npc: 'host' },
-  missions: { sign: 'MISSIONS', wall: '#7a5230', roof: '#3f6f4a', npc: 'santa' }
+  workshop: { cx: 7, by: 21, w: 8, h: 122, art: [92, 61, 68, 61], style: 'gable', mat: 'wood', wall: '#8a5236', roof: '#5a6cc0', sign: 'WORKSHOP', npc: 'elf' },
+  hall: { cx: 43, by: 10, w: 8, h: 104, art: [176, 63, 64, 52], style: 'side', mat: 'stone', wall: '#7d78b8', roof: '#4c62b8', sign: 'EXHIBITION', npc: 'curator' },
+  shop: { cx: 44, by: 32, w: 9, h: 104, art: [170, 9, 70, 52], style: 'gable', mat: 'brick', wall: '#a8544c', roof: '#3f8f78', sign: 'GIFT SHOP', npc: 'keeper' },
+  arcade: { cx: 52, by: 32, w: 7, h: 86, art: [17, 71, 56, 43], style: 'flat', mat: 'wood', wall: '#5b4a8a', roof: '#8a62c0', sign: 'ARCADE', npc: 'host' },
+  missions: { cx: 23, by: 32, w: 8, h: 124, art: [16, 120, 62, 62], style: 'side', mat: 'wood', wall: '#7a5236', roof: '#4a86a0', sign: 'MISSION HALL', npc: 'santa' },
+  townhall: { cx: 32, by: 11, w: 8, h: 140, art: [179, 117, 60, 70], style: 'tower', mat: 'stone', wall: '#9a8496', roof: '#44569c', sign: 'TOWN HALL' },
+  library: { cx: 21, by: 10, w: 8, h: 104, art: [94, 129, 67, 52], style: 'side', mat: 'brick', wall: '#8a4a56', roof: '#3f5a8a', sign: 'LIBRARY' },
+  bakery: { cx: 15, by: 21, w: 8, h: 120, art: [17, 3, 63, 60], style: 'gable', mat: 'brick', wall: '#b0685a', roof: '#6a78d0', sign: 'BAKERY' },
+  cafe: { cx: 22, by: 21, w: 7, h: 116, art: [96, 4, 53, 58], style: 'flat', mat: 'wood', wall: '#9a6a48', roof: '#a8485c', sign: 'CAFE' },
+  toy: { cx: 42, by: 21, w: 7, h: 112, art: [195, 192, 57, 56], style: 'gable', mat: 'wood', wall: '#3f8a86', roof: '#c8506a', sign: 'TOYS' },
+  smith: { cx: 7, by: 32, w: 6, h: 106, art: [81, 194, 52, 53], style: 'side', mat: 'stone', wall: '#5c586e', roof: '#46465e', sign: 'SMITHY' },
+  post: { cx: 52, by: 10, w: 6, h: 124, art: [136, 187, 51, 62], style: 'flat', mat: 'brick', wall: '#9c4a48', roof: '#4a6ab0', sign: 'POST' },
+  general: { cx: 15, by: 32, w: 7, h: 112, art: [195, 192, 57, 56], style: 'flat', mat: 'wood', wall: '#8a7048', roof: '#5a8a5a', sign: 'GENERAL STORE' },
+  flower: { cx: 37, by: 33, w: 6, h: 124, art: [136, 187, 51, 62], style: 'flat', mat: 'wood', wall: '#b87890', roof: '#5aa078', sign: 'FLOWERS' },
+  green: { cx: 8, by: 43, w: 8, h: 80, style: 'glass', mat: 'wood', wall: '#6a8a80', roof: '#7ac0c8', sign: 'GREENHOUSE' },
+  station: { cx: 48, by: 43, w: 9, h: 126, art: [2, 189, 74, 63], style: 'side', mat: 'brick', wall: '#8a5a50', roof: '#3f7a70', sign: 'STATION' },
+  house1: { cx: 6, by: 10, w: 6, h: 106, art: [81, 194, 52, 53], style: 'gable', mat: 'wood', wall: '#a06a50', roof: '#7a62b0', sign: '' },
+  house2: { cx: 13, by: 10, w: 6, h: 124, art: [136, 187, 51, 62], style: 'gable', mat: 'stone', wall: '#8890b0', roof: '#b05060', sign: '' },
+  house3: { cx: 55, by: 21, w: 7, h: 112, art: [195, 192, 57, 56], style: 'side', mat: 'brick', wall: '#9a5a60', roof: '#5a78a8', sign: '' },
+  house4: { cx: 17, by: 43, w: 6, h: 106, art: [81, 194, 52, 53], style: 'gable', mat: 'brick', wall: '#7a6a9a', roof: '#3f8a70', sign: '' },
+  house5: { cx: 49, by: 21, w: 6, h: 124, art: [136, 187, 51, 62], style: 'side', mat: 'wood', wall: '#6a8a9a', roof: '#a86848', sign: '' },
 };
 export const NPCS = {
   elf: { name: 'Workshop Elf', coat: '#2f9e54', hat: '#d0333f', hair: '#c8702c',
