@@ -1,0 +1,13 @@
+import Phaser from 'phaser';
+export default class Npc extends Phaser.Physics.Arcade.Sprite {
+  constructor(scene, x, y, id, data) {
+    super(scene, x, y, id, 0);
+    scene.add.existing(this); scene.physics.add.existing(this, true);
+    this.info = data;
+    this.setOrigin(0.5, 1).setDepth(y);
+    this.body.setSize(12, 8, false).setOffset(2, 12);
+    this.body.position.set(x - 6, y - 8); this.body.updateCenter();
+    scene.anims.create({ key: id, frames: scene.anims.generateFrameNumbers(id, { frames: [0, 1] }), frameRate: 1.6, repeat: -1 });
+    this.play(id);
+  }
+}

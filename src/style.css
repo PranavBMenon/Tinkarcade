@@ -1,0 +1,16 @@
+:root { --ink: #2a2238; --paper: #fff4d6; --berry: #b8323c; --pine: #1f6a4a; }
+html, body, #game { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--ink); }
+body { font-family: 'Pixelify Sans', monospace; color: var(--ink); }
+canvas { display: block; image-rendering: pixelated; }
+[hidden] { display: none !important; }
+.panel { position: fixed; background: var(--paper); border: 4px solid var(--ink); box-shadow: inset 0 0 0 3px var(--berry); padding: 10px 16px; }
+h1 { margin: 0; font-size: 24px; color: var(--berry); text-shadow: 2px 2px 0 #e8c27a; }
+#logo { top: 12px; left: 12px; }
+#stats { top: 12px; right: 12px; display: flex; gap: 16px; font-size: 18px; }
+#stats b { color: var(--pine); }
+#prompt, #dialogue { left: 50%; transform: translateX(-50%); bottom: 24px; }
+#dialogue { width: min(620px, calc(100% - 48px)); box-sizing: border-box; font-size: 19px; line-height: 1.4; }
+#name { color: var(--pine); font-weight: 700; }
+#line { margin: 6px 0; }
+small { display: block; text-align: right; }
+@media (max-width: 560px) { #stats { top: 76px; right: auto; left: 12px; } }
