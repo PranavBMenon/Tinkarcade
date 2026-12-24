@@ -41,6 +41,7 @@ export function townsfolk(scene) {
 }
 export function lookAround(scene, npcs) {
   for (const n of npcs) {
+    if (n.info.tile) continue; // custom sheets have no side-facing frames
     const tick = () => scene.time.delayedCall(2500 + Math.random() * 4000, () => {
       if (!(scene.talking && scene.near === n)) {
         n.anims.stop(); n.setFrame(Math.random() < 0.5 ? 4 : 8);

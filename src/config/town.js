@@ -31,5 +31,8 @@ export const NPCS = {
   keeper: { name: 'Shopkeeper', coat: '#b9772f', hat: '#2f7d55', hair: '#5a3620',
     line: 'Welcome to the Gift Shop! Festive rewards are on their way to these shelves.' },
   host: { name: 'Arcade Host', coat: '#1f9bb0', hat: '#e0a020', hair: '#2a2030',
-    line: 'Ready, player? The Arcade will host minigames. The machines are still warming up!' }
+    line: 'Ready, player? The Arcade will host minigames. The machines are still warming up!' },
+  waddles: { name: 'Professor Waddles', tile: [35, 24],
+    line: 'Well, well! A new recruit! Welcome to Jingle Flight School! The skies are full of presents, bells and a few rather troublesome obstacles. Think you can keep your wings steady?',
+    actions: [{ label: 'Start Flight', game: 'jingle-flight' }, { label: 'Close' }] }
 };

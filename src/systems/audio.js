@@ -1,5 +1,5 @@
 // All sound is synthesised here; the melody is original.
-let ctx, master, noise, last = 0, note = 0;
+let ctx, master, noise, last = 0, note = 0, suspended = false;
 const tone = (f, len, vol, type = 'triangle', at = 0) => {
   if (!ctx) return;
   const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at;
@@ -12,6 +12,7 @@ const hiss = (freq, vol, len, loop) => {
   s.connect(f).connect(g).connect(master); s.start(); if (!loop) s.stop(ctx.currentTime + len);
 };
 function start() {
+  if (suspended) return;
   if (ctx) return ctx.resume();
   ctx = new AudioContext(); master = ctx.createGain(); master.connect(ctx.destination);
   noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
@@ -22,9 +23,10 @@ function start() {
 }
 addEventListener('keydown', e => {
   start();
-  if (e.code === 'KeyM' && !e.repeat) master.gain.value = master.gain.value ? 0 : 1;
+  if (e.code === 'KeyM' && !e.repeat && master) master.gain.value = master.gain.value ? 0 : 1;
 });
 export const audio = {
+  suspend(on) { suspended = on; if (ctx) on ? ctx.suspend() : ctx.resume(); },
   step(now) { if (ctx && now - last > 290) { last = now; hiss(1400, 0.07, 0.07, false); } },
   talk() { tone(660, 0.1, 0.08, 'square'); tone(880, 0.12, 0.06, 'square', 0.08); },
   star() { [784, 988, 1319].forEach((f, i) => tone(f, 0.3, 0.08, 'triangle', i * 0.09)); }

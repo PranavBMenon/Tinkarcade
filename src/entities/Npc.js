@@ -11,4 +11,6 @@ export default class Npc extends Phaser.Physics.Arcade.Sprite {
     scene.anims.create({ key: id, frames: scene.anims.generateFrameNumbers(id, { frames: [0, 1] }), frameRate: 1.6, repeat: -1 });
     this.play(id);
   }
+  greet() {}
+  talk(dx) { this.anims.stop(); this.setFrame(Math.abs(dx) > 12 ? (dx < 0 ? 4 : 8) : 0); }
 }

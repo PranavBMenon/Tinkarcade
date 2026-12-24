@@ -12,6 +12,10 @@ h1 { margin: 0; font-size: 24px; color: var(--berry); text-shadow: 2px 2px 0 #e8
 #dialogue { width: min(620px, calc(100% - 48px)); box-sizing: border-box; font-size: 19px; line-height: 1.4; }
 #name { color: var(--pine); font-weight: 700; }
 #line { margin: 6px 0; }
+#actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; clear: both; }
+#actions:empty { display: none; }
+#actions button { font: inherit; color: var(--ink); background: var(--paper); border: 3px solid var(--ink); padding: 4px 14px; cursor: pointer; }
+#actions button:hover, #actions button:focus-visible { background: var(--pine); color: var(--paper); }
 small { display: block; text-align: right; }
 @media (max-width: 560px) { #stats { top: 76px; right: auto; left: 12px; } }
 #face { float: left; width: 72px; height: 72px; margin-right: 14px; background: #c4d4ee; border: 3px solid var(--ink); }
@@ -22,3 +26,6 @@ small { display: block; text-align: right; }
 @media (prefers-reduced-motion: reduce) { #dialogue, #sky { animation: none; } }
 #sky { background: #6f66c8; opacity: .14; }
 @keyframes dusk { 0%, 30% { opacity: .14; } 100% { opacity: .4; } }
+#minigame { position: fixed; inset: 0; z-index: 10; display: flex; overflow: auto; background: #050a1c; }
+#minigame .jf { max-width: min(960px, max(320px, calc((100vh - 100px) * 16 / 9))); }
+@media (max-height: 500px) { #minigame .jf-bar { font-size: 11px; gap: 6px; padding: 3px; flex-wrap: nowrap; justify-content: center; } #minigame .jf meter { width: 60px; } #minigame .jf input { width: 80px; } #minigame .jf button { padding: 2px 6px; } }

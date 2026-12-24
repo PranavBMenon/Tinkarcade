@@ -5,3 +5,4 @@ Ground, trees, props and most buildings: public/assets/environment/winter.png, g
 Buildings (except the greenhouse): public/assets/environment/buildings.png, also generated with PixelLab and supplied by the project owner.
 Characters: public/assets/characters/people.png, also generated with PixelLab and supplied by the project owner.
 Extra houses and props: environment/houses.png and props.png, PixelLab, supplied by the owner.
+Jingle Flight: public/assets/games/jingle-flight/ (world.png, penguin.png), supplied with the standalone game by the project owner.

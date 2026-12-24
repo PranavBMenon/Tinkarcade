@@ -77,7 +77,7 @@ export function makeTextures(scene) {
     r('#8a88a8', 96, 0, 16, 16); for (let x = 97; x < 112; x += 5) r('#6a4a44', x, 1, 3, 14); r('#3a3a58', 96, 3, 16, 2); r('#3a3a58', 96, 11, 16, 2);
   });
   character(scene, 'player', { coat: '#3566c8', hat: '#d0333f', hair: '#4a2c1c' });
-  for (const [k, n] of Object.entries(NPCS)) character(scene, k, n);
+  for (const [k, n] of Object.entries(NPCS)) if (!n.tile) character(scene, k, n);
   for (const [k, b] of Object.entries(BUILDINGS)) building(scene, k, b);
   frost(scene);
   make(scene, 'tree', 80, 112, r => {

@@ -6,6 +6,8 @@ import { makeTextures } from '../art/textures.js';
 import { twinkle, glow, snow } from '../systems/effects.js';
 import { makePeople } from '../art/people.js';
 import { applySheet } from '../art/sheet.js';
+import Waddles from '../entities/Waddles.js';
+import { makeWaddles } from '../art/waddles.js';
 import { makeScenery } from '../art/scenery.js';
 import { liven, lookAround, collectStar, townsfolk } from '../systems/ambience.js';
 import { audio } from '../systems/audio.js';
@@ -16,10 +18,11 @@ export default class TownScene extends Phaser.Scene {
   preload() {
     this.load.image('props', 'assets/environment/props.png'); this.load.image('houses', 'assets/environment/houses.png');
     this.load.image('people', 'assets/characters/people.png');
+    this.load.image('waddles-sheet', 'assets/characters/waddles.png');
     this.load.image('buildings', 'assets/environment/buildings.png');
     this.load.image('sheet', 'assets/environment/winter.png'); this.load.tilemapTiledJSON('town', 'assets/tilesets/town.json'); }
   create() {
-    makeTextures(this); makeScenery(this); applySheet(this); makePeople(this);
+    makeTextures(this); makeScenery(this); applySheet(this); makePeople(this); makeWaddles(this);
     for (const [k, [x0, y0, x1, y1]] of Object.entries({"yardtable": [161, 2, 205, 30], "haybale": [83, 3, 126, 40], "sacks": [130, 5, 157, 27], "cart": [4, 7, 41, 36], "flowerpot": [232, 31, 251, 57], "clothes": [4, 51, 72, 91], "woodpile": [77, 52, 126, 91], "pump": [132, 64, 158, 96], "logs": [97, 99, 125, 125], "arch2": [46, 131, 86, 177], "clock": [207, 131, 233, 190], "bunting": [164, 151, 205, 179], "parcels": [180, 193, 211, 223], "board": [214, 193, 252, 250], "sled": [42, 194, 78, 221], "skates": [82, 193, 101, 219], "rabbit": [45, 234, 62, 252], "fox": [97, 230, 128, 253], "squirrel": [71, 236, 90, 252], "garland": [2, 132, 43, 144]})) {
       const t = this.textures.createCanvas(k, x1 - x0, y1 - y0);
       t.context.drawImage(this.textures.get('props').getSourceImage(), x0, y0, x1 - x0, y1 - y0, 0, 0, x1 - x0, y1 - y0); t.refresh();
@@ -61,6 +64,9 @@ export default class TownScene extends Phaser.Scene {
       if (type === 'lamp') glow(this, x, y - 32);
     }
 
+    const [tx, ty] = NPCS.waddles.tile;
+    this.npcs.push(new Waddles(this, tx * 16 + 8, (ty + 1) * 16, NPCS.waddles));
+
     const { widthInPixels: w, heightInPixels: h } = map;
     this.player = new Player(this, spawn.x, spawn.y);
     this.physics.world.setBounds(0, 0, w, h); this.player.setCollideWorldBounds(true);
@@ -78,10 +84,14 @@ export default class TownScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-E', e => {
       if (e.repeat) return;
       if (this.talking) this.closeDialogue();
-      else if (this.near) { this.talking = true; const dx = p0().x - this.near.x; this.near.anims.stop(); this.near.setFrame(Math.abs(dx) > 12 ? (dx < 0 ? 4 : 8) : 0);
-        hud.open(this.near.info, this.textures.get(this.near.texture.key)); hud.prompt(false); audio.talk(); }
+      else if (this.near) { this.talking = true; this.near.talk(p0().x - this.near.x);
+        hud.open(this.near.info, this.textures.get(this.near.texture.key), a => this.choose(a)); hud.prompt(false); audio.talk(); }
     });
     this.input.keyboard.on('keydown-ESC', () => this.closeDialogue());
+  }
+  choose({ game }) {
+    this.closeDialogue();
+    if (game) this.game.events.emit('launch-minigame', game);
   }
   closeDialogue() { if (this.talking) this.near?.play(this.near.texture.key); this.talking = false; hud.close(); }
   update() {
@@ -89,7 +99,9 @@ export default class TownScene extends Phaser.Scene {
     if (this.player.body.speed > 1) audio.step(this.time.now);
     collectStar(this);
     const p = this.player;
+    const before = this.near;
     this.near = this.npcs.find(n => Phaser.Math.Distance.Between(p.x, p.y, n.x, n.y) < 30) || null;
+    if (this.near !== before && !this.talking) this.near?.greet();
     hud.prompt(!!this.near && !this.talking);
   }
 }
